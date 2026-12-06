@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="author" content="Pulkit" />
+<link rel="icon" href="/assets/images/favicon.webp" type="image/webp" />
+<link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/assets/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="stylesheet" href="/styles.css" />
+<script src="/scripts/theme-init.js"></script>
+<script type="module" src="/scripts/site.js"></script>
+    <title>Sixsense Reference Finder | Pulkit</title>
+    <meta name="description" content="Sixsense Reference Finder is a UI experiment built with Claude from a single prompt. Watch the demo video, copy the exact prompt behind it, and browse the full source code." />
+    <script type="module" src="/scripts/claude-directory-detail.js"></script>
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="claude-directory" data-wide="" data-bare="">
+    <div class="lg:flex lg:h-dvh lg:flex-col">
+      <header class="sticky top-0 z-40 w-full bg-white/50 backdrop-blur-md dark:bg-black/40 mb-6 bare:mb-0 screen-line-before screen-line-after border-[#e5e7eb] dark:border-[#2c333d] border-y-2 wide:xl:border-y-0 wide:xl:border-b-2 wide:fixed:xl:border-y-2" id="navbar">
+  <div class="relative">
+    <div aria-hidden="true" class="absolute -bottom-0.5 left-0 z-50 h-0.5 w-full origin-left bg-primary md:-bottom-0.5 opacity-0 scale-x-0" data-scroll-progress=""></div>
+    <nav aria-label="Main navigation" class="relative mx-auto flex w-full flex-wrap xl:flex-nowrap xl:justify-between">
+      <div class="flex h-(--header-height) w-full items-center justify-between xl:w-auto relative">
+        <button
+          aria-controls="domain-menu"
+          aria-expanded="false"
+          aria-haspopup="menu"
+          aria-label="Current site pulkit.page. Switch domain"
+          class="gap-2 whitespace-nowrap ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer has-[>svg]:px-3 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 flex h-auto items-center justify-center self-stretch rounded-none px-4 py-3 font-bold text-2xl sm:px-6 sm:text-3xl md:text-4xl font-silkscreen opacity-100 transition-opacity duration-300"
+          data-domain-trigger=""
+          data-state="closed"
+          type="button"
+        >
+          P
+        </button>
+        <div
+          aria-orientation="vertical"
+          class="z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 mt-1 w-60 absolute top-full left-0 hidden"
+          data-align="start"
+          data-domain-menu=""
+          data-orientation="vertical"
+          data-side="bottom"
+          data-state="open"
+          id="domain-menu"
+          role="menu"
+        >
+          <div class="px-2 py-1.5 font-semibold text-muted-foreground text-xs">Switch domain</div>
+          <hr aria-orientation="horizontal" class="-mx-1 my-1 h-px bg-muted border-0" />
+          <a
+            class="relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-3 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 gap-3"
+            href="https://www.pulkit.blog"
+            role="menuitem"
+            tabindex="-1"
+            ><span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-bold text-base text-primary-foreground font-silkscreen">P</span
+            ><span class="flex min-w-0 flex-col"><span class="font-medium text-sm">pulkit.blog</span><span class="truncate text-muted-foreground text-xs">Writing &amp; notes</span></span></a
+          ><a
+            class="relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-3 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 gap-3"
+            href="https://www.pulkit.page"
+            role="menuitem"
+            tabindex="-1"
+            ><span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-bold text-base text-primary-foreground font-silkscreen">P</span
+            ><span class="flex min-w-0 flex-col"><span class="font-medium text-sm">pulkit.page</span><span class="truncate text-muted-foreground text-xs">Portfolio &amp; work</span></span
+            ><svg aria-hidden="true" class="lucide lucide-check ml-auto size-4 text-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg></a
+          >
+        </div>
+        <div class="flex items-center gap-1 pr-4 xl:hidden">
+          <button
+            aria-label="Open search (⌘K)"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent text-muted-foreground hover:text-foreground wide:pointer-coarse:inline-flex! wide:xl:hidden"
+            data-palette-open=""
+            type="button"
+          >
+            <svg aria-hidden="true" class="lucide lucide-search h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="m21 21-4.34-4.34"></path>
+              <circle cx="11" cy="11" r="8"></circle>
+            </svg>
+          </button><button
+            aria-controls="navbar-collapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            class="gap-2 whitespace-nowrap font-medium text-sm ring-offset-background transition-[colors,box-shadow] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer hover:text-accent-foreground relative flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-sm hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none disabled:opacity-50"
+            data-menu-toggle=""
+            id="navbar-collapse-toggle"
+            type="button"
+          >
+            <svg aria-hidden="true" class="lucide lucide-menu h-5 w-5 shrink-0" data-menu-icon="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg><svg aria-hidden="true" class="lucide lucide-x h-5 w-5 shrink-0 hidden" data-close-icon="" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg><span class="sr-only">Toggle navigation</span>
+          </button>
+        </div>
+      </div>
+      <section aria-labelledby="navbar-collapse-toggle" class="absolute top-full right-0 left-0 z-50 xl:static xl:z-auto xl:h-auto! xl:basis-full" id="navbar-collapse">
+        <div class="flex min-h-0 flex-col gap-5 overflow-hidden xl:flex-row xl:items-center xl:justify-end xl:overflow-visible xl:border-0 xl:bg-transparent xl:ps-4 xl:pt-0 xl:backdrop-blur-none">
+          <div class="xl:hidden">
+            <div class="flex flex-col gap-5 overflow-hidden border-border border-t bg-background/95 pt-5 backdrop-blur-md hidden" data-mobile-menu="">
+              <div class="flex flex-col gap-1 pl-2">
+                <a aria-label="Experience" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=exp]_&]:font-semibold [body[data-nav=exp]_&]:text-foreground" data-mobile-link="" data-nav-link="exp" href="/exp/">Experience</a
+                ><a aria-label="Blogs" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground" data-mobile-link="" href="https://www.pulkit.blog">Blogs</a
+                ><a aria-label="Components" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=components]_&]:font-semibold [body[data-nav=components]_&]:text-foreground" data-mobile-link="" data-nav-link="components" href="/components/">Components</a
+                ><a
+                  aria-label="Claude Directory"
+                  class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=claude-directory]_&]:font-semibold [body[data-nav=claude-directory]_&]:text-foreground"
+                  data-mobile-link=""
+                  data-nav-link="claude-directory"
+                  href="/claude-directory/"
+                  >Claude Directory</a
+                ><a aria-label="Designs" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=designs]_&]:font-semibold [body[data-nav=designs]_&]:text-foreground" data-mobile-link="" data-nav-link="designs" href="/designs/">Designs</a
+                ><a aria-label="Services" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=work-with-me]_&]:font-semibold [body[data-nav=work-with-me]_&]:text-foreground" data-mobile-link="" data-nav-link="work-with-me" href="/work-with-me/">Services</a
+                ><a aria-label="Showcase" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=showcase]_&]:font-semibold [body[data-nav=showcase]_&]:text-foreground" data-mobile-link="" data-nav-link="showcase" href="/showcase/">Showcase</a
+                ><a aria-label="Contact" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=contact]_&]:font-semibold [body[data-nav=contact]_&]:text-foreground" data-mobile-link="" data-nav-link="contact" href="/contact/">Contact</a
+                ><a aria-label="Resume" class="px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground" data-mobile-link="" href="https://www.pulkit.blog/resume.pdf" rel="noopener noreferrer" target="_blank">Resume</a
+                ><a
+                  aria-label="Guestbook - Sign my guestbook"
+                  class="mt-2 flex items-center px-1 py-2 text-sm transition-colors duration-200 text-muted-foreground hover:text-foreground [body[data-nav=guestbook]_&]:font-semibold [body[data-nav=guestbook]_&]:text-foreground"
+                  data-mobile-link=""
+                  data-nav-link="guestbook"
+                  href="/guestbook/"
+                  >Guestbook<svg aria-hidden="true" class="lucide lucide-pen-tool ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path>
+                    <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path>
+                    <path d="m2.3 2.3 7.286 7.286"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg></a
+                >
+                <div class="mt-2 flex items-center px-1 py-2">
+                  <button aria-label="Switch to light mode" class="cursor-pointer text-muted-foreground hover:text-foreground w-auto flex items-center gap-2 py-2" data-mobile-link="" data-theme-toggle="" type="button">
+                    <svg aria-hidden="true" class="lucide lucide-moon hidden h-5 w-5 dark:block" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+                    </svg><svg aria-hidden="true" class="lucide lucide-sun h-5 w-5 dark:hidden" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2"></path>
+                      <path d="M12 20v2"></path>
+                      <path d="m4.93 4.93 1.41 1.41"></path>
+                      <path d="m17.66 17.66 1.41 1.41"></path>
+                      <path d="M2 12h2"></path>
+                      <path d="M20 12h2"></path>
+                      <path d="m6.34 17.66-1.41 1.41"></path>
+                      <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg><span class="hidden dark:inline">Light</span><span class="dark:hidden">Dark</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="screen-line-before screen-line-after hidden h-(--header-height) w-full items-center justify-between border-border px-a2 after:-z-1 after:transition-[background-color] xl:flex">
+            <ul class="flex min-w-0 flex-1 flex-nowrap items-center gap-1 lg:gap-2">
+              <li class="" data-link-index="0">
+                <a
+                  aria-label="Experience (e)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground flex [body[data-nav=exp]_&]:font-semibold [body[data-nav=exp]_&]:text-foreground"
+                  data-nav-link="exp"
+                  href="/exp/"
+                  ><span>Experience</span></a
+                >
+              </li>
+              <li class="" data-link-index="1">
+                <a aria-label="Blogs (b)" class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground flex" href="https://www.pulkit.blog"><span>Blogs</span></a>
+              </li>
+              <li class="" data-link-index="2">
+                <a
+                  aria-label="Components (p)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground flex [body[data-nav=components]_&]:font-semibold [body[data-nav=components]_&]:text-foreground"
+                  data-nav-link="components"
+                  href="/components/"
+                  ><span>Components</span></a
+                >
+              </li>
+              <li class="" data-link-index="3">
+                <a
+                  aria-label="Claude Directory (l)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground flex [body[data-nav=claude-directory]_&]:font-semibold [body[data-nav=claude-directory]_&]:text-foreground"
+                  data-nav-link="claude-directory"
+                  href="/claude-directory/"
+                  ><span>Claude Directory</span></a
+                >
+              </li>
+              <li class="hidden" data-link-index="4">
+                <a
+                  aria-label="Designs (d)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground hidden [body[data-nav=designs]_&]:font-semibold [body[data-nav=designs]_&]:text-foreground"
+                  data-nav-link="designs"
+                  href="/designs/"
+                  ><span>Designs</span></a
+                >
+              </li>
+              <li class="hidden" data-link-index="5">
+                <a
+                  aria-label="Services (s)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground hidden [body[data-nav=work-with-me]_&]:font-semibold [body[data-nav=work-with-me]_&]:text-foreground"
+                  data-nav-link="work-with-me"
+                  href="/work-with-me/"
+                  ><span>Services</span></a
+                >
+              </li>
+              <li class="hidden" data-link-index="6">
+                <a
+                  aria-label="Showcase (w)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground hidden [body[data-nav=showcase]_&]:font-semibold [body[data-nav=showcase]_&]:text-foreground"
+                  data-nav-link="showcase"
+                  href="/showcase/"
+                  ><span>Showcase</span></a
+                >
+              </li>
+              <li class="" data-link-index="7">
+                <a
+                  aria-label="Contact (c)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground flex [body[data-nav=contact]_&]:font-semibold [body[data-nav=contact]_&]:text-foreground"
+                  data-nav-link="contact"
+                  href="/contact/"
+                  ><span>Contact</span></a
+                >
+              </li>
+              <li class="hidden" data-link-index="8">
+                <a
+                  aria-label="Resume (r)"
+                  class="relative items-center justify-between whitespace-nowrap px-1.5 py-1 text-sm transition-colors duration-200 focus:outline-none focus:opacity-80 text-muted-foreground hover:text-foreground hidden"
+                  href="https://www.pulkit.blog/resume.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><span>Resume</span></a
+                >
+              </li>
+              <li class="overflow-dropdown">
+                <div class="relative" data-intent-dropdown="">
+                  <div data-intent-trigger="">
+                    <button
+                      aria-label="More navigation items"
+                      class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer text-sm has-[>svg]:px-2.5 hover:bg-accent h-auto px-1.5 py-1 text-muted-foreground hover:text-foreground"
+                      type="button"
+                    >
+                      <svg aria-hidden="true" class="lucide lucide-chevron-down h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <div class="absolute top-full left-0 z-50 mt-1 min-w-40 rounded-md border border-border bg-background p-2 shadow-lg before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] hidden" data-intent-menu="">
+                    <a class="block w-full cursor-pointer rounded px-3 py-2 text-sm transition-colors hover:bg-muted text-muted-foreground hover:text-foreground [body[data-nav=designs]_&]:text-foreground" data-nav-link="designs" href="/designs/">Designs</a
+                    ><a class="block w-full cursor-pointer rounded px-3 py-2 text-sm transition-colors hover:bg-muted text-muted-foreground hover:text-foreground [body[data-nav=work-with-me]_&]:text-foreground" data-nav-link="work-with-me" href="/work-with-me/">Services</a
+                    ><a class="block w-full cursor-pointer rounded px-3 py-2 text-sm transition-colors hover:bg-muted text-muted-foreground hover:text-foreground [body[data-nav=showcase]_&]:text-foreground" data-nav-link="showcase" href="/showcase/">Showcase</a
+                    ><a class="block w-full cursor-pointer rounded px-3 py-2 text-sm transition-colors hover:bg-muted text-muted-foreground hover:text-foreground" href="https://www.pulkit.blog/resume.pdf" rel="noopener noreferrer" target="_blank">Resume</a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <div class="flex items-center gap-1.5 lg:gap-2 xl:pr-4">
+              <a aria-label="Guestbook - Sign my guestbook" class="flex items-center rounded text-sm" href="/guestbook/"
+                ><span
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer py-2 has-[>svg]:px-3 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 h-8 px-2 text-xs lg:text-sm"
+                  >Guestbook<svg aria-hidden="true" class="lucide lucide-pen-tool ml-1 inline h-3 w-3 lg:h-4 lg:w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path>
+                    <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path>
+                    <path d="m2.3 2.3 7.286 7.286"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg></span
+                ></a
+              ><button
+                aria-label="Open search (⌘K)"
+                class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent text-muted-foreground hover:text-foreground wide:pointer-coarse:inline-flex! wide:xl:hidden"
+                data-palette-open=""
+                type="button"
+              >
+                <svg aria-hidden="true" class="lucide lucide-search h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m21 21-4.34-4.34"></path>
+                  <circle cx="11" cy="11" r="8"></circle>
+                </svg>
+              </button><button
+                aria-label="Open search (⌘K)"
+                class="items-center justify-center whitespace-nowrap font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer py-2 has-[>svg]:px-3 pointer-coarse:hidden! hidden h-9 gap-2 rounded-full border border-border bg-muted/80 px-3 text-muted-foreground shadow-sm hover:bg-muted hover:text-foreground wide:xl:flex"
+                data-palette-open=""
+                type="button"
+              >
+                <svg aria-hidden="true" class="lucide lucide-search h-4 w-4 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m21 21-4.34-4.34"></path>
+                  <circle cx="11" cy="11" r="8"></circle>
+                </svg><span aria-hidden="true" class="flex items-center gap-1"
+                  ><kbd class="pointer-events-none inline-flex h-5 min-w-5 items-center justify-center rounded border border-border/80 bg-background/80 px-1 font-sans text-[10px] text-muted-foreground dark:bg-background/50">⌘</kbd
+                  ><kbd class="pointer-events-none inline-flex h-5 min-w-5 items-center justify-center rounded border border-border/80 bg-background/80 px-1 font-sans text-[10px] text-muted-foreground dark:bg-background/50">K</kbd></span
+                >
+              </button><button
+                class="items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-11 hover:bg-accent cursor-pointer text-muted-foreground hover:text-foreground hidden wide:xl:flex"
+                data-layout-toggle=""
+                title="Toggle layout"
+                type="button"
+              >
+                <span class="sr-only">Toggle layout</span
+                ><svg aria-hidden="true" class="lucide lucide-gallery-horizontal h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 3v18"></path>
+                  <rect height="18" rx="2" width="12" x="6" y="3"></rect>
+                  <path d="M22 3v18"></path>
+                </svg>
+              </button><button
+                aria-label="Switch to light mode"
+                class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-11 hover:bg-accent cursor-pointer text-muted-foreground hover:text-foreground"
+                data-theme-toggle=""
+                type="button"
+              >
+                <svg aria-hidden="true" class="lucide lucide-moon hidden h-5 w-5 dark:block" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+                </svg><svg aria-hidden="true" class="lucide lucide-sun h-5 w-5 dark:hidden" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </nav>
+  </div>
+</header>
+      <div class="flex min-h-[calc(100dvh-var(--header-height))] flex-col lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+        <div class="flex-1 lg:h-full">
+          <div class="relative min-h-[calc(100dvh-var(--header-height))] overflow-hidden lg:h-full lg:min-h-0">
+            <img alt="" aria-hidden="true" class="absolute inset-0 size-full scale-125 object-cover blur-[100px] saturate-150" src="data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoYAA8APu1iqU2ppaQiMAgBMB2JaQC/ODBsAAD+8CmTXkPnr+AAAA==" />
+            <div class="absolute inset-0 bg-background/20 dark:bg-background/40"></div>
+            <section class="relative flex flex-col gap-4 p-4 sm:p-6 lg:grid lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-1 lg:gap-5 lg:overflow-hidden">
+              <aside class="order-1 flex flex-col gap-5 rounded-2xl border border-white/10 bg-[var(--pane-bg)] p-6 lg:order-2 lg:overflow-y-auto">
+                <div>
+                  <h1 class="font-bold text-2xl text-foreground tracking-tight sm:text-3xl">Sixsense Reference Finder</h1>
+                  <p class="mt-2 text-foreground/70 text-sm">Built with Claude from a single prompt.</p>
+                </div>
+                <span class="inline-flex w-fit items-center rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 font-medium text-muted-foreground text-xs">Components &amp; UI</span>
+                <div class="grid grid-cols-2 gap-1 rounded-lg border border-border/60 bg-muted/30 p-1">
+                  <button class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-sm transition-colors bg-background text-foreground shadow-sm" data-cd-view="preview" type="button">
+                    <svg aria-hidden="true" class="lucide lucide-play size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                    </svg
+                    >Preview
+                  </button><button class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-sm transition-colors text-muted-foreground hover:text-foreground" data-cd-view="code" type="button">
+                    <svg aria-hidden="true" class="lucide lucide-code-xml size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="m18 16 4-4-4-4"></path>
+                      <path d="m6 8-4 4 4 4"></path>
+                      <path d="m14.5 4-5 16"></path>
+                    </svg
+                    >Code
+                  </button>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <a
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer px-4 py-2 has-[>svg]:px-3 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 h-12 w-full text-base"
+                    href="https://github.com/pulkitxm/claude-directory/blob/main/components-ui/sixsense-reference-finder/prompt.md"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="lucide lucide-copy size-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg
+                    >Copy prompt</a
+                  ><a
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer px-4 py-2 has-[>svg]:px-3 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-11 w-full"
+                    href="https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fpulkitxm%2Fclaude-directory%2Ftree%2Fmain%2Fcomponents-ui%2Fsixsense-reference-finder"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="lucide lucide-download size-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 15V3"></path>
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <path d="m7 10 5 5 5-5"></path>
+                    </svg
+                    >Download</a
+                  ><a
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer px-4 py-2 has-[>svg]:px-3 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-11 w-full"
+                    href="https://github.com/pulkitxm/claude-directory/tree/main/components-ui/sixsense-reference-finder"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="size-4" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 496 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                      ></path>
+                    </svg
+                    >View on GitHub</a
+                  >
+                </div>
+                <div class="mt-auto flex flex-col gap-2.5">
+                  <a
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer px-4 py-2 has-[>svg]:px-3 hover:bg-accent hover:text-accent-foreground h-11 w-full"
+                    href="https://github.com/pulkitxm/claude-directory/issues/new?title=Issue%20with%20Sixsense%20Reference%20Finder"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="lucide lucide-bug size-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 20v-9"></path>
+                      <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path>
+                      <path d="M14.12 3.88 16 2"></path>
+                      <path d="M21 21a4 4 0 0 0-3.81-4"></path>
+                      <path d="M21 5a4 4 0 0 1-3.55 3.97"></path>
+                      <path d="M22 13h-4"></path>
+                      <path d="M3 21a4 4 0 0 1 3.81-4"></path>
+                      <path d="M3 5a4 4 0 0 0 3.55 3.97"></path>
+                      <path d="M6 13H2"></path>
+                      <path d="m8 2 1.88 1.88"></path>
+                      <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path>
+                    </svg
+                    >Report an issue</a
+                  >
+                  <div class="flex justify-center">
+                    <div class="flex items-center gap-0.5">
+                      <a
+                        aria-label="Previous project"
+                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                        href="/claude-directory/nexto-404-hero/"
+                        ><svg aria-hidden="true" class="lucide lucide-arrow-left size-4 opacity-70" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m12 19-7-7 7-7"></path>
+                          <path d="M19 12H5"></path>
+                        </svg><span class="sr-only">Previous project</span></a
+                      ><a
+                        aria-label="Next project"
+                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                        href="/claude-directory/terminal-cli-control-deck/"
+                        ><svg aria-hidden="true" class="lucide lucide-arrow-right size-4 opacity-70" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5 12h14"></path>
+                          <path d="m12 5 7 7-7 7"></path>
+                        </svg><span class="sr-only">Next project</span></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <div class="relative order-2 aspect-video min-w-0 overflow-hidden rounded-2xl border border-border/40 lg:order-1 lg:aspect-auto lg:h-full lg:min-h-0" data-cd-preview-pane="">
+                <div class="absolute inset-0 flex items-center justify-center p-4 sm:p-8 lg:p-14">
+                  <div class="aspect-[1280/800] w-full max-w-4xl overflow-hidden rounded-xl border border-black/10 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.85)] ring-1 ring-black/10 dark:border-white/10 dark:ring-white/10">
+                    <div class="relative overflow-hidden bg-muted/30 size-full"><img alt="" aria-hidden="true" class="absolute inset-0 size-full scale-105 object-cover blur-2xl" src="data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoYAA8APu1iqU2ppaQiMAgBMB2JaQC/ODBsAAD+8CmTXkPnr+AAAA==" /></div>
+                  </div>
+                </div>
+              </div>
+              <div class="order-2 min-h-[480px] min-w-0 lg:order-1 lg:h-full lg:min-h-0 hidden" data-cd-code="">
+                <div class="grid gap-4 lg:h-full lg:min-h-0 lg:grid-cols-[260px_minmax(0,1fr)] lg:grid-rows-1">
+                  <nav
+                    aria-label="Project files"
+                    class="max-h-64 overflow-y-auto rounded-xl border border-white/10 bg-[var(--pane-bg)] p-2 lg:h-full lg:max-h-none lg:min-h-0"
+                    data-cd-files='[["public",[["qclay",["ai-select.svg","arrow-up.svg","blue-light-2.svg","blue-light.svg","Capa_1.svg","chat.svg","dots.svg","folder-0.svg","folder-1.svg","folder-2.svg","folder-3.svg","image.svg","light-1.svg","light-2.svg","logo-icon.svg","logo-text.svg","search.svg","small-light-2.svg","small-light.svg"]],["tiles",["tile-1.svg","tile-2.svg","tile-3.svg","tile-4.svg","tile-5.svg","tile-empty.svg"]]]],["src",[["pages",["Index.tsx","NotFound.tsx"]],"App.tsx","index.css","main.tsx","vite-env.d.ts"]],".gitignore","index.html","package.json","postcss.config.js","prompt.md","README.md","tailwind.config.ts","tsconfig.json","vite.config.ts"]'
+                  >
+                    <ul class="space-y-0.5" data-cd-tree=""></ul>
+                    <template data-cd-dir-template=""
+                      ><button class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground" data-cd-row="" type="button">
+                        <svg aria-hidden="true" class="lucide lucide-chevron-right size-3.5 shrink-0 transition-transform" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m9 18 6-6-6-6"></path>
+                        </svg><svg aria-hidden="true" class="lucide lucide-folder size-4 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                        </svg><svg aria-hidden="true" class="lucide lucide-folder-open size-4 shrink-0 hidden" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path>
+                        </svg><span class="truncate">folder</span>
+                      </button></template
+                    ><template data-cd-file-template=""
+                      ><button class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-sm transition-colors text-muted-foreground hover:bg-muted/60 hover:text-foreground" data-cd-row="" type="button">
+                        <svg aria-hidden="true" class="lucide lucide-file-code-corner size-4 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"></path>
+                          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                          <path d="m5 16-3 3 3 3"></path>
+                          <path d="m9 22 3-3-3-3"></path>
+                        </svg><span class="truncate">file</span>
+                      </button></template
+                    >
+                  </nav>
+                  <div class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[var(--pane-bg)] lg:h-full lg:min-h-0">
+                    <div class="flex items-center justify-between gap-4 border-white/10 border-b bg-black/20 px-4 py-2.5">
+                      <p class="truncate font-mono text-foreground/80 text-xs" data-cd-path="">prompt.md</p>
+                      <div class="flex shrink-0 items-center gap-3">
+                        <a
+                          aria-label="Open prompt.md on GitHub"
+                          class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                          data-cd-base="https://github.com/pulkitxm/claude-directory/blob/main/components-ui/sixsense-reference-finder/"
+                          data-cd-file-link=""
+                          href="https://github.com/pulkitxm/claude-directory/blob/main/templates/premium/lexingtonthemes/carrington/prompt.md"
+                          rel="noopener noreferrer"
+                          target="_blank"
+                          title="Open prompt.md on GitHub"
+                          ><svg aria-hidden="true" class="size-3.5" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 496 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                            ></path>
+                          </svg><span class="sr-only">Open prompt.md on GitHub</span></a
+                        ><button aria-label="Disable word wrap" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-cd-wrap="" title="Disable word wrap" type="button">
+                          <svg aria-hidden="true" class="lucide lucide-text-wrap size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="m16 16-3 3 3 3"></path>
+                            <path d="M3 12h14.5a1 1 0 0 1 0 7H13"></path>
+                            <path d="M3 19h6"></path>
+                            <path d="M3 5h18"></path>
+                          </svg><svg aria-hidden="true" class="lucide lucide-menu size-3.5 hidden" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 5h16"></path>
+                            <path d="M4 12h16"></path>
+                            <path d="M4 19h16"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="flex h-105 flex-col items-center justify-center gap-3 text-muted-foreground text-sm lg:h-auto lg:flex-1">
+                      <p>Couldn't load this file.</p>
+                      <button class="cursor-pointer rounded-md border border-border px-3 py-1.5 text-foreground transition-colors hover:bg-muted" data-cd-retry="" type="button">Retry</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="fixed inset-0 z-50 backdrop-blur-xs bg-black/50 hidden" data-palette-overlay="" data-slot="dialog-overlay"></div>
+<div
+  aria-labelledby="command-title"
+  aria-modal="true"
+  class="fixed top-[50%] left-[50%] grid w-full translate-x-[-50%] translate-y-[-50%] sm:max-w-lg md:max-w-xl lg:max-w-2xl gap-4 shadow-lg sm:rounded-lg z-200 max-w-2xl overflow-hidden border border-border/60 bg-background/60 p-0 backdrop-blur-xl dark:bg-background/10 hidden"
+  data-palette-dialog=""
+  data-slot="dialog-content"
+  role="dialog"
+  tabindex="-1"
+>
+  <h2 class="font-semibold text-lg leading-none sr-only" id="command-title">Command Menu</h2>
+  <div
+    class="flex h-full w-full flex-col overflow-hidden rounded-md border border-border/60 bg-popover/10 text-popover-foreground backdrop-blur-xl dark:bg-popover/30 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:text-foreground **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group]]:px-0 **:[[cmdk-input]]:h-14 **:[[cmdk-item]]:px-4 **:[[cmdk-item]]:py-3"
+    cmdk-root=""
+    tabindex="-1"
+  >
+    <label class="sr-only" for="command-input">Search commands</label>
+    <div class="flex items-center border-b px-3" cmdk-input-wrapper="">
+      <svg aria-hidden="true" class="lucide lucide-search mr-2 h-4 w-4 shrink-0 opacity-50" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path d="m21 21-4.34-4.34"></path>
+        <circle cx="11" cy="11" r="8"></circle>
+      </svg><input
+        aria-autocomplete="list"
+        aria-controls="command-list"
+        aria-expanded="true"
+        autocomplete="off"
+        autocorrect="off"
+        class="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        cmdk-input=""
+        data-palette-input=""
+        id="command-input"
+        placeholder="Type a command or search..."
+        role="combobox"
+        spellcheck="false"
+        type="text"
+      />
+    </div>
+    <div class="h-[40vh] overflow-y-auto overflow-x-hidden sm:h-[40vh]" cmdk-list="" data-palette-list="" id="command-list" tabindex="-1"><div cmdk-list-sizer="" data-palette-sizer=""></div></div>
+    <div class="flex items-center justify-between border-gray-200 border-t px-4 py-2 text-gray-500 text-xs dark:border-gray-700 dark:text-gray-400">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1"><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↑</kbd><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↓</kbd>navigate</span
+        ><span class="flex items-center gap-1"><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↵</kbd>select</span>
+      </div>
+      <span class="hidden sm:inline">Press <kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">⌘K</kbd> to toggle</span>
+    </div>
+  </div>
+</div>
+  </body>
+</html>
