@@ -1,0 +1,1 @@
+var l=globalThis.location.pathname.split("/").filter(Boolean),[t]=l;if(l.length===1&&t&&!t.includes("."))globalThis.location.replace(`https://www.pulkit.blog/${t}`);if(t==="exp")document.title="Experience Not Found | Pulkit";
